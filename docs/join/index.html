@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запрошення в RAVEN</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --blue:#1450D6; --bg:#F5F7FB; --ink:#0E1525; --muted:#5A6578; --card:#fff; --line:#D6DCE6; --sun:#FFC928; }
+  @media (prefers-color-scheme: dark) { :root { --blue:#82A8FF; --bg:#0A0F1C; --ink:#E3E8F1; --muted:#9AA6BD; --card:#121A2B; --line:#2A3550; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 440px; margin: 0 auto; padding: 32px 20px 48px; }
+  .logo { font-size: 56px; text-align:center; }
+  h1 { font-size: 26px; text-align:center; margin: 8px 0 4px; }
+  p { color: var(--muted); line-height: 1.45; text-align:center; margin: 6px 0 18px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 16px; padding: 18px; margin: 14px 0; }
+  .step { display:flex; gap:12px; align-items:flex-start; margin: 10px 0; }
+  .n { flex:0 0 28px; height:28px; border-radius:50%; background:var(--sun); color:#1A1400; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  a.btn, button.btn { display:block; width:100%; text-align:center; text-decoration:none; border:0; border-radius:16px; padding:16px; font-size:17px; font-weight:600; margin: 10px 0; cursor:pointer; }
+  .primary { background: var(--blue); color:#fff; }
+  .secondary { background: transparent; color: var(--blue); border: 1.5px solid var(--line) !important; }
+  .code { font: 700 28px/1.2 ui-monospace, monospace; letter-spacing: 3px; text-align:center; padding: 10px; user-select: all; }
+  .small { font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">🧭</div>
+  <h1>Вас запросили в RAVEN</h1>
+  <p>RAVENгатор, який не губиться при глушінні GPS, і ваші люди на одній карті: чат, SOS, «я вдома».</p>
+
+  <a id="open" class="btn primary" href="#">Відкрити в RAVEN</a>
+
+  <div class="card">
+    <div class="small" style="text-align:center;color:var(--muted)">Код запрошення</div>
+    <div id="code" class="code">—</div>
+    <button id="copy" class="btn secondary" type="button">Скопіювати код</button>
+  </div>
+
+  <div class="card">
+    <b>Ще немає RAVEN?</b>
+    <div class="step"><div class="n">1</div><div>Натисніть «Завантажити» — код скопіюється сам.</div></div>
+    <div class="step"><div class="n">2</div><div>Відкрийте файл <b>navi-….apk</b> і встановіть (дозвольте встановлення з браузера, якщо телефон спитає).</div></div>
+    <div class="step"><div class="n">3</div><div>Відкрийте RAVEN — він сам підхопить код і покаже, хто вас запросив.</div></div>
+    <a id="dl" class="btn primary" href="https://github.com/aeroforce-wq/nav-releases/releases/latest">Завантажити RAVEN для Android</a>
+  </div>
+  <p class="small">Код діє 7 днів. Якщо «прострочено» — попросіть надіслати нове запрошення.</p>
+</main>
+<script>
+  // Код з адреси: …/join/?c=КОД або …/join/#КОД
+  var q = new URLSearchParams(location.search);
+  var code = (q.get('c') || location.hash.replace('#', '') || '').toLowerCase().replace(/[^0-9a-f]/g, '').slice(0, 32);
+  document.getElementById('code').textContent = code || '—';
+  document.getElementById('open').href = 'navi://join/' + code;
+  function copy() {
+    var text = 'navi-invite:' + code;
+    if (navigator.clipboard) { navigator.clipboard.writeText(text).catch(function () {}); }
+  }
+  document.getElementById('copy').onclick = function () { copy(); this.textContent = 'Скопійовано ✓'; };
+  document.getElementById('dl').onclick = copy;
+  // RAVEN вже встановлено — пробуємо відкрити одразу.
+  if (code && /Android/i.test(navigator.userAgent)) { setTimeout(function () { location.href = 'navi://join/' + code; }, 400); }
+</script>
+</body>
+</html>

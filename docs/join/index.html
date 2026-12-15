@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Запрошення в Наві</title>
+<title>Запрошення в RAVEN</title>
 <meta name="robots" content="noindex">
 <style>
   :root { --blue:#1450D6; --bg:#F5F7FB; --ink:#0E1525; --muted:#5A6578; --card:#fff; --line:#D6DCE6; --sun:#FFC928; }
@@ -27,10 +27,10 @@
 <body>
 <main>
   <div class="logo">🧭</div>
-  <h1>Вас запросили в Наві</h1>
-  <p>Навігатор, який не губиться при глушінні GPS, і ваші люди на одній карті: чат, SOS, «я вдома».</p>
+  <h1>Вас запросили в RAVEN</h1>
+  <p>RAVENгатор, який не губиться при глушінні GPS, і ваші люди на одній карті: чат, SOS, «я вдома».</p>
 
-  <a id="open" class="btn primary" href="#">Відкрити в Наві</a>
+  <a id="open" class="btn primary" href="#">Відкрити в RAVEN</a>
 
   <div class="card">
     <div class="small" style="text-align:center;color:var(--muted)">Код запрошення</div>
@@ -39,11 +39,11 @@
   </div>
 
   <div class="card">
-    <b>Ще немає Наві?</b>
+    <b>Ще немає RAVEN?</b>
     <div class="step"><div class="n">1</div><div>Натисніть «Завантажити» — код скопіюється сам.</div></div>
     <div class="step"><div class="n">2</div><div>Відкрийте файл <b>navi-….apk</b> і встановіть (дозвольте встановлення з браузера, якщо телефон спитає).</div></div>
-    <div class="step"><div class="n">3</div><div>Відкрийте Наві — він сам підхопить код і покаже, хто вас запросив.</div></div>
-    <a id="dl" class="btn primary" href="https://github.com/aeroforce-wq/nav-releases/releases/latest">Завантажити Наві для Android</a>
+    <div class="step"><div class="n">3</div><div>Відкрийте RAVEN — він сам підхопить код і покаже, хто вас запросив.</div></div>
+    <a id="dl" class="btn primary" href="https://github.com/aeroforce-wq/nav-releases/releases/latest">Завантажити RAVEN для Android</a>
   </div>
   <p class="small">Код діє 7 днів. Якщо «прострочено» — попросіть надіслати нове запрошення.</p>
 </main>
@@ -59,7 +59,7 @@
   }
   document.getElementById('copy').onclick = function () { copy(); this.textContent = 'Скопійовано ✓'; };
   document.getElementById('dl').onclick = copy;
-  // Наві вже встановлено — пробуємо відкрити одразу.
+  // RAVEN вже встановлено — пробуємо відкрити одразу.
   if (code && /Android/i.test(navigator.userAgent)) { setTimeout(function () { location.href = 'navi://join/' + code; }, 400); }
 </script>
 </body>

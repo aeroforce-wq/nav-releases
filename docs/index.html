@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAVEN: навігатор, який веде й без GPS</title>
-<meta name="description" content="GPS глушать, а RAVEN веде далі. Близькі на карті, чат, рація, дзвінки, SOS і повітряні тривоги.">
-<meta property="og:title" content="RAVEN: веде дорогою, навіть коли зникає GPS">
+<title>RAVEN: навігатор, чат, рація й дзвінки. Завантажити для Android</title>
+<meta name="description" content="Безкоштовний навігатор для Android: маршрут, свої на карті, чат, рація, дзвінки, SOS і повітряні тривоги.">
+<meta property="og:description" content="Навігатор, чат, рація й дзвінки одним застосунком. Безкоштовно, без реклами, для Android.">
+<meta property="og:title" content="RAVEN: навігатор, чат, рація й дзвінки одним застосунком">
 <meta property="og:image" content="https://aeroforce-wq.github.io/nav-releases/assets/banner.png">
 <link rel="icon" href="assets/logo.png">
 <style>
@@ -41,7 +42,6 @@ h2{font-size:clamp(28px,4.2vw,46px);line-height:1.12;margin-bottom:18px;text-wra
 .hot .card{border:1px solid #a3e63555}
 #fishky .grid{grid-template-columns:repeat(4,1fr)}
 @media(max-width:1000px){#fishky .grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){#fishky .grid{grid-template-columns:1fr}}
 .two{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 .two.flip>.txt{order:2}
 ul.f{list-style:none;margin-top:24px}
@@ -78,42 +78,151 @@ footer{padding-top:28px;padding-bottom:44px;font-size:14px;color:#8b8b95}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 12px;font-size:16px}
 @media(max-width:780px){.two{grid-template-columns:1fr;gap:36px}.two.flip>.txt{order:0}.strip .wrap{grid-template-columns:1fr 1fr}.slide{padding:60px 0}.photo img{width:100%}.top .btn{display:none}}
 @media(prefers-reduced-motion:reduce){.wave i{animation:none;height:60%}html{scroll-behavior:auto}}
+
+body{padding-bottom:env(safe-area-inset-bottom)}
+.hero{min-height:0;align-items:stretch}
+.hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center;padding-top:110px;padding-bottom:48px}
+.hero h1{font-size:clamp(31px,4.6vw,56px);margin-bottom:18px}
+.hero h1 i{font-style:normal;color:var(--lime)}
+.big{font-size:20px;padding:17px 30px;box-shadow:0 10px 40px #a3e63555}
+.micro{font-size:14px;color:#d6d6dc;margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none}
+.tags li{background:#1f1f23cc;border:1px solid #ffffff22;border-radius:30px;padding:5px 12px;font-size:14px;font-weight:600}
+.dev{position:relative;justify-self:center;max-width:290px}
+.dev>img{width:100%;height:auto;filter:drop-shadow(0 30px 60px #000c)}
+.pop{position:absolute;background:#fff;color:#121214;font-weight:700;font-size:14px;border-radius:14px;padding:9px 13px;box-shadow:0 12px 30px #000a;white-space:nowrap;animation:fl 4s ease-in-out infinite}
+.pop.a{left:-56px;top:34%}.pop.b{right:-36px;top:52%;animation-delay:1s;background:var(--lime)}.pop.c{left:-34px;top:70%;animation-delay:2s}
+@keyframes fl{50%{transform:translateY(-9px)}}
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.who .card{border:1px solid #2c2c32}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.pics img{width:100%;height:220px;object-fit:cover;border-radius:20px;display:block}
+#fishky .grid{grid-template-columns:repeat(4,1fr)}
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;align-items:start}
+.screens img{width:100%;height:auto;border-radius:22px;border:4px solid #2c2c32}
+.throw{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;font-size:44px;line-height:1}
+.throw span{animation:fl 2.4s ease-in-out infinite}.throw span:nth-child(2){animation-delay:.3s}.throw span:nth-child(3){animation-delay:.6s}.throw span:nth-child(4){animation-delay:.9s}.throw span:nth-child(5){animation-delay:1.2s}
+.cta{text-align:center;margin-top:40px}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0 18px}
+.steps li{counter-increment:s;background:var(--card);border-radius:20px;padding:22px;font-size:16px;color:var(--soft)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lime);color:#121214;font:700 18px U,sans-serif;margin-bottom:12px}
+.steps b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.note{color:var(--soft);font-size:15px;max-width:46em}
+details{background:var(--card);border-radius:16px;padding:16px 20px;margin-top:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--soft);margin-top:8px;font-size:16px}
+.bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:none;text-align:center;box-shadow:0 10px 30px #000c}
+@media(max-width:900px){.who,.steps{grid-template-columns:1fr 1fr}#fishky .grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding-top:96px;padding-bottom:36px}.top .btn{display:inline-block;font-size:14px;padding:9px 16px}.dev{max-width:250px;margin-top:8px}.screens{grid-template-columns:1fr 1fr}.bar.on{display:block}footer{padding-bottom:110px}}
+@media(max-width:600px){.who,.steps{grid-template-columns:1fr}.pics img{height:140px}#fishky .grid{gap:10px}#fishky .card{padding:14px;font-size:14px;line-height:1.45}#fishky .card b{font-size:16px}#fishky .card em{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.pop,.throw span{animation:none}}
+.slide ul.f{margin-bottom:6px}
+.soon{display:flex;gap:28px;align-items:center;border:2px dashed #a3e63588;border-radius:26px;padding:32px}
+.soon em{font-style:normal;font-size:76px;line-height:1}.soon h2{margin-bottom:8px}
+.grid.more{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.grid.more{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.soon{flex-direction:column;text-align:center;gap:10px;padding:24px}.grid.more{gap:10px}.grid.more .card{padding:14px;font-size:14px;line-height:1.45}.grid.more .card b{font-size:16px}.screens figure{font-size:12px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><div class="logo"><img src="assets/logo.png" alt="Логотип RAVEN">RAVEN</div><a class="btn" href="mailto:ravennav.support@gmail.com?subject=RAVEN">Отримати застосунок</a></div></header>
+<header class="top"><div class="wrap"><div class="logo"><img src="assets/logo.png" alt="Логотип RAVEN">RAVEN</div><a class="btn dl" href="https://github.com/aeroforce-wq/nav-releases/releases/download/v399/navi-399.apk">Завантажити</a></div></header>
 <main>
-<section class="hero"><div class="wrap">
-<p class="kicker">Не лише навігатор</p>
-<h1>GPS зник?<br>RAVEN веде далі.</h1>
-<p class="lead">Навігатор, чат, дзвінки, відео й рація в одному застосунку. А коли GPS глушать чи підміняють, маршрут не зникає.</p>
-<div class="acts"><a class="btn" href="#fishky">Подивитися фішки</a><a class="btn line" href="mailto:ravennav.support@gmail.com?subject=RAVEN">Отримати застосунок</a></div>
+<section class="hero" id="hero"><div class="wrap">
+<div>
+<p class="kicker">Усе в одному для дороги</p>
+<h1>Навігатор, чат, <i>рація</i> й дзвінки. Одним застосунком.</h1>
+<p class="lead">Прокладіть маршрут і беріть своїх із собою. Коли GPS глушать, RAVEN веде далі по маршруту, приблизно.</p>
+<div class="acts"><a class="btn big dl" href="https://github.com/aeroforce-wq/nav-releases/releases/download/v399/navi-399.apk">⬇ Завантажити для Android</a></div>
+<p class="micro">Зараз безкоштовно · без реклами · близько 33 МБ · Android 8+ · <a href="#install">як встановити</a></p>
+<ul class="tags"><li>💬 Чат</li><li>📞 Дзвінки</li><li>📹 Відео</li><li>📻 Рація</li><li>⛽ Паливо</li><li>🛤 Треки</li><li>🚨 Тривога</li><li>🧭 Компас</li><li>🚗 Попутник</li><li>🏆 Бали: скоро</li></ul>
+</div>
+<figure class="dev"><img src="assets/h-nav.webp" alt="RAVEN веде по маршруту" width="620" height="1302"><span class="pop a">🏠 Мама вже вдома</span><span class="pop b">📻 Тато в каналі</span><span class="pop c">❄️ Лови сніжку!</span><figcaption>Макет екрана</figcaption></figure>
 </div></section>
 
 <div class="strip"><div class="wrap">
-<div class="num"><b>Без GPS</b><span>веде за датчиками телефона</span></div>
-<div class="num"><b>Офлайн</b><span>карти й маршрут області без інтернету</span></div>
-<div class="num"><b>Рація</b><span>і відеодзвінки для своїх</span></div>
-<div class="num"><b>SOS</b><span>ваше місце одразу бачать свої</span></div>
+<div class="num"><b>Дорога</b><span>маршрут, затори, смуги, камери</span></div>
+<div class="num"><b>Свої</b><span>на одній карті з вами</span></div>
+<div class="num"><b>Зв'язок</b><span>чат, рація, дзвінки й відео</span></div>
+<div class="num"><b>Офлайн</b><span>карта й маршрут по вашій області</span></div>
 </div></div>
+
+<section class="slide"><div class="wrap">
+<p class="kicker">Під кожного своє</p>
+<h2>Хто б ви не були в дорозі</h2>
+<div class="who">
+<div class="card"><em>🚗</em><b>За кермом</b>Смуги, камери, затори й об'їзд. Паливо порахуєте ще до виїзду.</div>
+<div class="card"><em>👨‍👩‍👧</em><b>Родині</b>Хто їде, хто стоїть, хто вже вдома. Кожен сам вмикає показ місця.</div>
+<div class="card"><em>🎉</em><b>Компанії друзів</b>Кількома машинами: видно одне одного на карті, говорите по рації, кидаєте сніжки.</div>
+<div class="card"><em>🚚</em><b>У фурі</b>Маршрут під ваші висоту й вагу, нагадування про перерву.</div>
+<div class="card"><em>🙋</em><b>Без авто</b>Залиште заявку «звідки й куди», її побачать водії з ваших груп.</div>
+<div class="card"><em>🚶</em><b>Пішки чи на двох колесах</b>Маршрути для пішоходів, велосипеда, мопеда й автобуса.</div>
+</div>
+<div class="pics"><img src="assets/p-friends.webp" alt="" loading="lazy"><img src="assets/p-family.webp" alt="" loading="lazy"></div>
+</div></section>
+
+<section class="slide" id="poputnyk"><div class="wrap">
+<p class="kicker">Попутник для своїх</p>
+<h2>Підвезіть свого або попросіть, щоб підвезли</h2>
+<p class="lead">Залишаєте заявку «звідки й куди», її бачать лише вибрані групи. Водієві RAVEN скаже дорогою, кого можна підібрати.</p>
+<ul class="f"><li>Код посадки: без нього поїздка не почнеться</li><li>Видно авто, номер і скільки їхати до вас</li><li>Свої можуть отримати, з ким і куди ви їдете</li><li>Авто звернуло з дороги чи довго стоїть? RAVEN запитає, чи все гаразд</li></ul>
+<div class="screens">
+<figure><img src="assets/r-ask.webp" alt="Попутник: заявка" width="519" height="1205" loading="lazy"><figcaption>Заявка на попутку</figcaption></figure>
+<figure><img src="assets/r-code.webp" alt="Попутник: код посадки" width="519" height="1205" loading="lazy"><figcaption>Код посадки</figcaption></figure>
+<figure><img src="assets/r-ok.webp" alt="Попутник: запитання «Усе гаразд?»" width="519" height="1205" loading="lazy"><figcaption>Перевірка в дорозі</figcaption></figure>
+</div>
+</div></section>
+
+<section class="slide hot" id="treky"><div class="wrap two">
+<div class="txt">
+<p class="kicker">Свої треки</p>
+<h2>Намалюйте дорогу, якої немає в навігатора</h2>
+<p class="lead">Хоч по полях і лісом. Ставите точки на карті або записуєте поїздку, а RAVEN веде саме по вашій лінії.</p>
+<ul class="f"><li>Повороти голосом, без інтернету теж</li><li>Зійшли з треку: підкаже, скільки до нього</li><li>Надішліть другу GPX-файлом або в чат групи</li><li>Відкривайте чужі GPX-треки</li></ul>
+</div>
+<figure><svg viewBox="0 0 400 320" width="400" style="max-width:100%;background:#1f1f23;border-radius:24px" role="img" aria-label="Ілюстрація треку">
+<path d="M-10 90 C90 70 150 130 410 100M-10 250 C120 280 250 200 410 240M120-10 C100 120 170 220 140 330M290-10 C320 90 260 210 300 330" fill="none" stroke="#33333a" stroke-width="10"/>
+<path d="M40 280 L95 215 L170 230 L205 150 L285 165 L350 60" fill="none" stroke="#a3e635" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#121214" stroke="#a3e635" stroke-width="4"><circle cx="40" cy="280" r="10"/><circle cx="95" cy="215" r="7"/><circle cx="170" cy="230" r="7"/><circle cx="205" cy="150" r="7"/><circle cx="285" cy="165" r="7"/></g>
+<text x="338" y="56" font-size="34">🏁</text></svg><figcaption>Ілюстрація</figcaption></figure>
+</div></section>
+
+<section class="slide"><div class="wrap"><div class="soon">
+<em>🏆</em><div><p class="kicker">Скоро</p><h2>Бали за кілометри</h2><p class="lead">Їздите з RAVEN і збираєте бали. Розділ ще вимкнений, подробиці будуть перед запуском.</p></div>
+</div></div></section>
 
 <section class="slide hot" id="fishky"><div class="wrap">
 <p class="kicker">Фішки RAVEN</p>
-<h2>Під кожного й під будь-який задум</h2>
-<p class="lead">Власний чат, дзвінки, відеодзвінки та ще багато приколів поруч із картою. Їдете самі, з сім'єю, з друзями чи вантажівкою: беріть те, що потрібно саме вам.</p>
+<h2>Відкриваєте карту, а там ще стільки всього</h2>
+<p class="lead">Беріть те, що потрібно саме вам. Решта не заважає.</p>
 <div class="grid">
-<div class="card"><em>⛽</em><b>Калькулятор палива</b>Скільки пального піде на поїздку, ще до виїзду.</div>
-<div class="card"><em>🚨</em><b>Своя повітряна тривога</b>Жовтий і червоний рівень, тип загрози, голос диктора й карта тривог.</div>
-<div class="card"><em>🧭</em><b>Справжній компас</b>Показує, куди ви дивитесь, і висоту під перехрестям.</div>
-<div class="card"><em>🚗</em><b>Попутник</b>Підвезти своїх: заявка «звідки й куди», водій бачить її по дорозі.</div>
-<div class="card"><em>📻</em><b>Жива рація</b>Канал для своєї групи, як у Discord.</div>
-<div class="card"><em>💬</em><b>Власний чат</b>Шифрований: точки на карті, фото, відео, голосові, реакції.</div>
-<div class="card"><em>📹</em><b>Дзвінки й відео</b>Удвох або всією групою, прямо в навігаторі.</div>
-<div class="card"><em>🆘</em><b>SOS і аварія</b>Сигнал своїм із вашою точкою. Після удару запитає, чи все гаразд.</div>
-<div class="card"><em>📡</em><b>Ведення без GPS</b>Коли сигнал глушать чи підміняють, маршрут не зникає.</div>
-<div class="card"><em>🚂</em><b>Залізничні переїзди</b>Попереджає за 500 метрів.</div>
+<div class="card"><em>⛽</em><b>Калькулятор палива</b>Літри, гроші й скільки з кожного, якщо витрати ділите.</div>
+<div class="card"><em>🚨</em><b>Своя тривога</b>Жовтий і червоний рівень голосом, карта тривог і укриття поруч.</div>
+<div class="card"><em>🧭</em><b>Компас</b>Курс телефона й напрямок на вибрану точку.</div>
+<div class="card"><em>🚗</em><b>Попутник</b>Підвезти своїх: водій бачить заявку по дорозі.</div>
+<div class="card"><em>📻</em><b>Жива рація</b>До 8 людей у каналі, кнопкою або голосом.</div>
+<div class="card"><em>💬</em><b>Свій чат</b>Фото, відео, голосові, точки на карті, реакції. Шифрування, коли в усіх нова версія.</div>
+<div class="card"><em>📹</em><b>Дзвінки й відео</b>Удвох або групою, прямо в навігаторі.</div>
+<div class="card"><em>🆘</em><b>SOS і SMS</b>Сигнал своїм із вашою точкою. Немає інтернету: надішліть SMS.</div>
+<div class="card"><em>📡</em><b>Ведення без GPS</b>Коли сигнал глушать, веде по прокладеному маршруту, приблизно.</div>
+<div class="card"><em>📍</em><b>Поруч</b>АЗС, аптеки, укриття та інше з відкритої карти.</div>
 <div class="card"><em>🅿️</em><b>Де моя машина</b>Запам'ятає, де ви припаркувалися, і приведе назад.</div>
-<div class="card"><em>✏️</em><b>Свій трек</b>Намалюйте маршрут пальцем і їдьте по ньому.</div>
+<div class="card"><em>🔗</em><b>Адреса з повідомлення</b>«Поділитися» → RAVEN, і точка вже на карті.</div>
+<div class="card"><em>📝</em><b>Нотатки собі</b>Адреси, списки й думки з дороги під рукою.</div>
+<div class="card"><em>🎤</em><b>Голосовий пошук</b>Один дотик, і кажіть адресу чи «заправка».</div>
+<div class="card"><em>🚂</em><b>Переїзди</b>Попереджає про залізничний переїзд заздалегідь.</div>
+</div>
+<div class="cta"><a class="btn dl" href="https://github.com/aeroforce-wq/nav-releases/releases/download/v399/navi-399.apk">Спробувати на своїй дорозі</a></div>
+</div></section>
+
+<section class="slide"><div class="wrap">
+<p class="kicker">Свої поруч</p>
+<h2>Кинути сніжку, цьомчик чи «привіт»</h2>
+<p class="lead">Один дотик у чаті, і в людини на карті летить анімація. А ще дзвінок і відео, не виходячи з навігатора.</p>
+<div class="throw" aria-hidden="true"><span>❄️</span><span>❤️</span><span>😘</span><span>👋</span><span>🤗</span></div>
+<div class="screens">
+<figure><img src="assets/c-emoji.webp" alt="Чат: кинути одним дотиком" width="540" height="788" loading="lazy"><figcaption>Чат і «кинути одним дотиком»</figcaption></figure>
+<figure><img src="assets/c-in.webp" alt="Вхідний дзвінок у RAVEN" width="440" height="860" loading="lazy"><figcaption>Вхідний дзвінок</figcaption></figure>
+<figure><img src="assets/c-talk.webp" alt="Розмова в RAVEN" width="440" height="860" loading="lazy"><figcaption>Розмова</figcaption></figure>
 </div>
 </div></section>
 
@@ -121,7 +230,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 12px;font-size
 <div class="txt">
 <p class="kicker">Головна фішка</p>
 <h2>Супутники зникли, а стрілка їде</h2>
-<p class="lead">RAVEN помічає глушіння й підміну, каже про це вголос і рахує ваш рух сам. Точність приблизна, тому він чесно показує можливу похибку.</p>
+<p class="lead">RAVEN помічає глушіння й підміну, каже про це вголос і веде точку по прокладеному маршруту з вашою швидкістю. Це приблизно, тому він показує можливу похибку.</p>
 <ul class="f"><li>Тримається дороги вашого маршруту</li><li>Перед поворотом без GPS попереджає обережно</li><li>Помилився? Один дотик «Я тут», і маршрут перебудовано</li><li>Сигнал знову справжній: повертається до GPS</li></ul>
 </div>
 <figure class="phone"><img src="assets/m-lost.webp" alt="Ведення без GPS: коло можливої похибки" loading="lazy"><figcaption>Макет екрана</figcaption></figure>
@@ -132,7 +241,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 12px;font-size
 <p class="kicker">Свої на карті</p>
 <h2>Більше не треба питати «Ти де?»</h2>
 <p class="lead">Закрита група для сім'ї чи друзів. Кожен сам вмикає показ місця і може вимкнути його будь-коли.</p>
-<ul class="f"><li>Хто де, їде чи стоїть, скільки заряду</li><li>Сповіщення «доїхав додому», «на роботі»</li><li>Маршрут до людини одним дотиком</li><li>Шифрований чат із точками, фото, відео й голосовими</li></ul>
+<ul class="f"><li>Хто де, їде чи стоїть, скільки заряду</li><li>Сповіщення «доїхав додому», «на роботі»</li><li>Маршрут до людини одним дотиком</li><li>Група бачить також швидкість, заряд та історію до 30 днів</li></ul>
 </div>
 <figure class="phone"><img src="assets/m-person.webp" alt="Картка близької людини на карті" loading="lazy"><figcaption>Макет екрана</figcaption></figure>
 </div></section>
@@ -141,8 +250,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 12px;font-size
 <div class="txt">
 <p class="kicker">Рація й дзвінки</p>
 <h2>Натиснув і говориш, не виходячи з навігатора</h2>
-<p class="lead">Жива рація для групи: видно, хто в каналі й хто говорить.</p>
-<ul class="f"><li>Кнопка або активація голосом</li><li>Голосові й відеодзвінки, зокрема всією групою</li><li>Гарнітура й навушники в машині</li><li>Віконце з картою, поки ви в іншому застосунку</li></ul>
+<p class="lead">Жива рація для групи до 8 людей: видно, хто в каналі й хто говорить.</p>
+<ul class="f"><li>Кнопка або активація голосом</li><li>Голосові й відеодзвінки, зокрема всією групою</li><li>Гарнітура й навушники в машині</li><li>Під час маршруту карта згортається у маленьке віконце</li></ul>
 </div>
 <figure class="radio" aria-hidden="true">
 <div class="people"><span class="on">М</span><span>Т</span><span>О</span></div>
@@ -158,7 +267,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 12px;font-size
 <h2>SOS і тривога там, де ви вже дивитесь</h2>
 <p class="lead">Утримуйте SOS, і свої отримають сигнал та вашу точку. Повітряну тривогу для вашого регіону RAVEN каже голосом.</p>
 <div class="alerts"><span class="chip y">Жовтий рівень</span><span class="chip r">Червоний рівень</span></div>
-<ul class="f"><li>Схоже на аварію? RAVEN запитає, чи все гаразд</li><li>Карта тривог відкривається з банера</li><li>Хвилина мовчання о 9:00</li></ul>
+<ul class="f"><li>Немає інтернету? SMS із вашою точкою з того самого вікна SOS</li><li>Карта тривог відкривається з банера</li><li>Хвилина мовчання о 9:00</li></ul>
 </div>
 <figure class="phone"><img src="assets/m-sos.webp" alt="Кнопка SOS у групі" loading="lazy"><figcaption>Макет екрана. SOS не замінює 112.</figcaption></figure>
 </div></section>
@@ -167,7 +276,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 12px;font-size
 <div class="txt">
 <p class="kicker">Без інтернету</p>
 <h2>Область у кишені</h2>
-<p class="lead">Завантажте свою область удома через Wi-Fi: карта, пошук адрес і побудова маршруту працюватимуть без зв'язку. Затори, чат і місця близьких потребують інтернету.</p>
+<p class="lead">Завантажте свою область удома через Wi-Fi: карта, пошук адрес і побудова маршруту працюватимуть без зв'язку. Затори, чат, тривоги й місця близьких потребують інтернету.</p>
 </div>
 <figure class="phone"><img src="assets/m-off.webp" alt="Завантаження офлайн-карти області" loading="lazy"><figcaption>Макет екрана</figcaption></figure>
 </div></section>
@@ -176,26 +285,36 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 12px;font-size
 <div class="txt">
 <p class="kicker">Перед виїздом</p>
 <h2>«Пора рушати» з урахуванням заторів</h2>
-<p class="lead">Скажіть, коли треба бути на місці. RAVEN перевірить дорогу й нагадає, коли виходити.</p>
+<p class="lead">Вкажіть, коли треба бути на місці. RAVEN перевірить дорогу й нагадає, коли виходити.</p>
 </div>
 <figure class="phone"><img src="assets/m-rem.webp" alt="Нагадування «Пора рушати»" loading="lazy"><figcaption>Макет екрана</figcaption></figure>
 </div></section>
 
 <section class="slide"><div class="wrap">
 <p class="kicker">У дорозі</p>
-<h2>І все, чого чекають від навігатора</h2>
-<div class="grid">
-<div class="card"><em>🛣️</em><b>Смуги</b>Показує й озвучує перед складними розв'язками.</div>
+<h2>І ще повна кишеня корисного</h2>
+<div class="grid more">
+<div class="card"><em>🛣️</em><b>Смуги</b>Показує й озвучує перед розв'язками та складними перехрестями.</div>
 <div class="card"><em>📷</em><b>Камери й події</b>Обмеження швидкості, камери, ДТП. Повідомити можна голосом.</div>
-<div class="card"><em>🚦</em><b>Затори</b>Час прибуття з урахуванням дороги й автоматичний об'їзд.</div>
-<div class="card"><em>🚚</em><b>Режим вантажівки</b>Висота, вага, перерви водія.</div>
-<div class="card"><em>🎤</em><b>Голосовий пошук</b>Скажіть адресу чи «заправка» і не відпускайте кермо.</div>
-<div class="card"><em>🗓️</em><b>Поїздки з календаря</b>Бачить подію в календарі й пропонує маршрут.</div>
+<div class="card"><em>🚦</em><b>Затори</b>Час прибуття з урахуванням дороги й об'їзд.</div>
+<div class="card"><em>🚚</em><b>Режим далекобійника</b>Висота й вага, години за кермом, перерви.</div>
+<div class="card"><em>🗺️</em><b>Кілька зупинок</b>Додайте точки й поміняйте їх порядок.</div>
+<div class="card"><em>📜</em><b>Історія поїздок</b>Куди й коли їздили, усе на вашому телефоні.</div>
+<div class="card"><em>🚘</em><b>Звіт про водіння</b>Поїздки, кілометри й різкі гальмування за 7 або 30 днів.</div>
+<div class="card"><em>🐢</em><b>Дім ↔ Робота</b>Звична дорога стала довшою? Скаже виїхати раніше.</div>
+<div class="card"><em>🗓️</em><b>Поїздки з календаря</b>Події з адресою видно в пошуку, маршрут одним дотиком.</div>
+<div class="card"><em>💡</em><b>Нагадування про фари</b>Коли темно або ви виїхали за місто.</div>
+<div class="card"><em>💥</em><b>Виявлення аварії</b>Увімкніть, і після сильного удару RAVEN запитає, чи все гаразд. Не замінює 112.</div>
+<div class="card"><em>📌</em><b>Місця групи</b>«Дім», «Робота», «Спортзал» на карті й сповіщення, хто доїхав.</div>
+<div class="card"><em>🛰️</em><b>Супутникова карта</b>А ще денна й нічна.</div>
+<div class="card"><em>🔐</em><b>Копія ваших місць</b>Місця, треки й налаштування в одному файлі з паролем.</div>
+<div class="card"><em>📱</em><b>Планшет і горизонталь</b>Зручно на кріпленні в будь-якому положенні.</div>
+<div class="card"><em>🗣️</em><b>Український голос</b>Підказки працюють і без інтернету, є й англійська.</div>
 </div>
 </div></section>
 
 <section class="slide"><div class="wrap">
-<p class="kicker">Справжні екрани</p>
+<p class="kicker">Екрани застосунку</p>
 <h2>Так це виглядає в застосунку</h2>
 <div class="shots">
 <figure><img src="assets/s1.jpg" alt="Ведення по маршруту" width="540" height="960" loading="lazy"><figcaption>Ведення по маршруту</figcaption></figure>
@@ -207,10 +326,34 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 12px;font-size
 </div>
 </div></section>
 
+<section class="slide hot" id="install"><div class="wrap">
+<p class="kicker">Три кроки</p>
+<h2>Поставити за кілька хвилин</h2>
+<p class="lead">RAVEN ще немає в Google Play, тому Android перепитає. Це нормально для файлу з сайту.</p>
+<ol class="steps">
+<li><b>Завантажте файл</b>Натисніть кнопку нижче. Якщо в месенджері не качається, виберіть «Відкрити в браузері». На попередження про файл натисніть «Все одно завантажити».</li>
+<li><b>Дозвольте встановити</b>Відкрийте файл. У «Налаштуваннях» увімкніть «Дозволити з цього джерела», поверніться й натисніть «Встановити».</li>
+<li><b>Відкрийте RAVEN</b>Дозвольте доступ до місця. Поки є Wi-Fi, завантажте свою область для роботи без інтернету.</li>
+</ol>
+<p class="note">На Samsung встановленню може заважати «Автоблокування» (Налаштування → Безпека та конфіденційність). Вимкніть на час встановлення й увімкніть знову. Дозвіл «із цього джерела» після встановлення теж можна вимкнути.</p>
+<div class="cta"><a class="btn big dl" href="https://github.com/aeroforce-wq/nav-releases/releases/download/v399/navi-399.apk">⬇ Завантажити RAVEN</a></div>
+</div></section>
+
+<section class="slide"><div class="wrap">
+<p class="kicker">Перш ніж встановити</p>
+<h2>Коротко про важливе</h2>
+<details><summary>Скільки коштує?</summary><p>Зараз безкоштовно. Реклами немає, дані не продаємо.</p></details>
+<details><summary>Треба реєструватися?</summary><p>Для карти, пошуку й маршруту ні. Для групи та спілкування зі своїми увійдіть за кодом, який прийде на пошту.</p></details>
+<details><summary>За мною стежитимуть?</summary><p>Групі місце видно, коли ви самі ввімкнули «Ділитися місцем», і вимкнути можна будь-коли. Історія на сервері зберігається 30 днів, її можна стерти раніше.</p></details>
+<details><summary>Без GPS веде точно?</summary><p>Приблизно. Спершу прокладіть маршрут: RAVEN веде по ньому, а місце можна поправити кнопкою «Я тут». Дивіться на дорогу й знаки.</p></details>
+<details><summary>Чи піде на моєму телефоні?</summary><p>Потрібен Android 8 або новіший і 64-бітний процесор ARM, як у більшості телефонів останніх років. Версії для iPhone немає.</p></details>
+</div></section>
+
 <section class="end"><div class="wrap">
-<h2>Щоб удома знали, що ви доїдете</h2>
-<p class="lead">RAVEN для Android. Реклами немає, дані не продаємо.</p>
-<a class="btn" href="mailto:ravennav.support@gmail.com?subject=RAVEN">Написати нам і отримати</a>
+<h2>Беріть із собою дорогу і своїх</h2>
+<p class="lead">RAVEN для Android. Зараз безкоштовно, реклами немає, дані не продаємо.</p>
+<a class="btn big dl" href="https://github.com/aeroforce-wq/nav-releases/releases/download/v399/navi-399.apk">⬇ Завантажити для Android</a>
+<p class="micro">Є запитання? <a href="mailto:ravennav.support@gmail.com?subject=RAVEN">Напишіть нам</a></p>
 </div></section>
 
 <section class="wrap en" lang="en"><p><b>RAVEN</b> is an Android navigator for Ukraine that keeps guiding when GPS is jammed or spoofed. Family on the map, encrypted chat, push-to-talk, video calls, SOS, air raid alerts and offline maps. Questions: <a href="mailto:ravennav.support@gmail.com">ravennav.support@gmail.com</a></p></section>
@@ -219,5 +362,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 24px;margin:22px 0 12px;font-size
 <nav><a href="legal/privacy.html">Політика конфіденційності</a><a href="legal/terms.html">Умови користування</a><a href="legal/delete.html">Видалення акаунта</a></nav>
 <p>Контакт: <a href="mailto:ravennav.support@gmail.com">ravennav.support@gmail.com</a>. Фото й макети є ілюстраціями. Дані карти: © учасники OpenStreetMap.</p>
 </footer>
+<a class="btn bar dl" id="bar" href="https://github.com/aeroforce-wq/nav-releases/releases/download/v399/navi-399.apk">⬇ Завантажити RAVEN</a>
+<script>
+(function(){
+var all=document.querySelectorAll('.dl'),bar=document.getElementById('bar');
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)){all.forEach(function(a){a.textContent='Поки лише для Android';a.href='#install'});return}
+new IntersectionObserver(function(e){bar.classList.toggle('on',!e[0].isIntersecting)}).observe(document.getElementById('hero'));
+fetch('https://api.github.com/repos/aeroforce-wq/nav-releases/releases/latest').then(function(r){return r.json()}).then(function(r){
+var f=(r.assets||[]).filter(function(x){return /\.apk$/.test(x.name)})[0];
+if(f)all.forEach(function(a){a.href=f.browser_download_url})}).catch(function(){});
+})();
+</script>
 </body>
 </html>

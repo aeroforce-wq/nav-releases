@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://zuodqrtasrnmcrbtjduw.supabase.co https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>RAVEN: панель власника</title>
+<style>
+:root{color-scheme:light dark;--line:light-dark(#d9d3ce,#38353a);--soft:light-dark(#5b5753,#b5aea8);--cu:#e07a3f}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:16px;font:16px/1.5 system-ui,sans-serif}
+h1{font-size:26px}h2{font-size:19px;margin-top:32px}
+input,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);max-width:100%}
+button{background:var(--cu);color:#18110d;border:0;font-weight:700;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:12px}.tile b{display:block;font-size:30px;font-variant-numeric:tabular-nums}.tile span{color:var(--soft);font-size:14px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;white-space:nowrap}
+.soft{color:var(--soft)}#msg{font-weight:600;min-height:24px}img.qr{width:220px;background:#fff;padding:8px}
+[hidden]{display:none!important}
+</style></head><body>
+<h1>RAVEN: панель власника</h1>
+<p id="msg" aria-live="polite"></p>
+<section id="s-mail"><p>Вхід тільки для власника. Надішлю код на пошту акаунта RAVEN.</p>
+<input id="email" type="email" autocomplete="email" placeholder="пошта"> <button id="send">Надіслати код</button></section>
+<section id="s-code" hidden><p>Код із листа:</p><input id="code" inputmode="numeric" autocomplete="one-time-code"> <button id="check">Увійти</button></section>
+<section id="s-mfa" hidden><div id="enroll" hidden><p>Другий крок захисту, один раз: відскануйте код у застосунку Google Authenticator (або іншому такому) чи впишіть ключ вручну.</p><img class="qr" id="qr" alt="QR-код для Authenticator"><p>Ключ: <code id="secret"></code></p></div>
+<p>6 цифр із Authenticator:</p><input id="totp" inputmode="numeric" autocomplete="one-time-code"> <button id="mfa">Підтвердити</button></section>
+<main id="dash" hidden>
+<p class="soft" id="mode"></p>
+<h2>Люди</h2><div class="tiles" id="people"></div>
+<h2>Скачування й сайт</h2><div class="tiles" id="down"></div>
+<p class="soft">GitHub рахує всі скачування файлу: і нові, і оновлення застосунку, і наші перевірки. Нові установки рахує сам застосунок, з версії, де є цей лічильник.</p>
+<h2>Звідки приходять (30 днів)</h2><div class="scroll"><table id="src"></table></div>
+<p class="soft">Щоб знати джерело, давайте посилання з міткою: …/nav-releases/?s=ig (також fb, tg, viber, wa, chat, friend, press, youtube, tiktok, qr).</p>
+<h2>Реєстр акаунтів</h2>
+<p><input id="find" placeholder="пошук за поштою"> <button id="csv">Завантажити таблицю</button> <button id="reload">Оновити</button></p>
+<div class="scroll"><table id="reg"></table></div>
+<h2>Подарувати доступ</h2>
+<p><input id="g-email" type="email" placeholder="пошта з реєстру"> <input id="g-days" type="number" min="1" max="3650" value="30" style="width:100px"> днів <input id="g-note" placeholder="примітка"> <button id="grant">Подарувати</button></p>
+<h2>Відгуки</h2><div class="scroll"><table id="rev"></table></div>
+<p><button id="out">Вийти</button></p>
+</main>
+<script>
+(function(){
+var URL_='https://zuodqrtasrnmcrbtjduw.supabase.co',KEY='sb_publishable_QUoSpBmNEqPnkiceiHRbpg_1IWrj3FK';
+var tok=sessionStorage.getItem('t'),email='',factor='',challenge='',data=null;
+var $=function(i){return document.getElementById(i)};
+function say(t){$('msg').textContent=t||''}
+function show(id){['s-mail','s-code','s-mfa','dash'].forEach(function(x){$(x).hidden=x!==id})}
+function api(method,path,body){
+  var h={apikey:KEY,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;
+  return fetch(URL_+path,{method:method,headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){
+    return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null}catch(e){}
+      if(!r.ok){var err=new Error((j&&(j.msg||j.message||j.error_description))||('Помилка '+r.status));err.status=r.status;throw err}return j})})}
+function fail(e){if(e.status===401){logout();say('Вхід застарів, увійдіть ще раз.');return}say(e.message)}
+function keep(s){tok=s.access_token;sessionStorage.setItem('t',tok)}
+function logout(){tok=null;sessionStorage.removeItem('t');data=null;show('s-mail')}
+$('send').onclick=function(){email=$('email').value.trim();if(!email)return;say('Надсилаю…');
+  api('POST','/auth/v1/otp',{email:email,create_user:false}).then(function(){show('s-code');say('Код надіслано.')}).catch(fail)};
+$('check').onclick=function(){api('POST','/auth/v1/verify',{type:'email',email:email,token:$('code').value.replace(/\D/g,'')}).then(function(s){keep(s);say('');return route()}).catch(fail)};
+function route(){return api('POST','/rest/v1/rpc/owner_state',{}).then(function(st){
+  if(st==='ok')return load();
+  if(st!=='mfa'){logout();say('Цей акаунт не має доступу до панелі.');return}
+  return api('GET','/auth/v1/user').then(function(u){
+    var f=(u.factors||[]).filter(function(x){return x.factor_type==='totp'});
+    var ok=f.filter(function(x){return x.status==='verified'})[0];
+    show('s-mfa');
+    if(ok){factor=ok.id;$('enroll').hidden=true;return}
+    return Promise.all(f.map(function(x){return api('DELETE','/auth/v1/factors/'+x.id)})).then(function(){
+      return api('POST','/auth/v1/factors',{factor_type:'totp',friendly_name:'RAVEN panel'})}).then(function(n){
+      factor=n.id;$('enroll').hidden=false;$('qr').src='data:image/svg+xml;utf-8,'+encodeURIComponent(n.totp.qr_code);$('secret').textContent=n.totp.secret})})}).catch(fail)}
+$('mfa').onclick=function(){api('POST','/auth/v1/factors/'+factor+'/challenge',{}).then(function(c){
+  return api('POST','/auth/v1/factors/'+factor+'/verify',{challenge_id:c.id,code:$('totp').value.replace(/\D/g,'')})}).then(function(s){keep(s);say('');return route()}).catch(fail)};
+function tiles(id,list){var box=$(id);box.textContent='';list.forEach(function(x){var d=document.createElement('div');d.className='tile';var b=document.createElement('b');b.textContent=x[1];var s=document.createElement('span');s.textContent=x[0];d.append(b,s);box.append(d)})}
+function table(id,head,rows){var t=$(id);t.textContent='';var tr=t.insertRow();head.forEach(function(h){var c=document.createElement('th');c.textContent=h;tr.append(c)});
+  rows.forEach(function(r){var tr=t.insertRow();r.forEach(function(v){tr.insertCell().textContent=v})})}
+function date(v){return v?new Date(v).toLocaleDateString('uk-UA'):'—'}
+var ACCESS={open:'відкритий усім',internal:'службовий',beta:'тестувальник',trial:'пробний',gift:'подарунок',play:'оплачено',expired:'закінчився',none:'немає'};
+var COHORT={beta:'тестувальник',regular:'звичайний',internal:'службовий'};
+var HEAD=['№','Пошта','Група','Реєстрація','Останній вхід','Доступ','До','Оплачено, грн'];
+function rows(){var q=$('find').value.toLowerCase();return data.accounts.filter(function(a){return !q||(a.email||'').toLowerCase().indexOf(q)>=0}).map(function(a){
+  return [a.number==null?'—':a.number,a.email||'',COHORT[a.cohort]||a.cohort,date(a.registered_at),date(a.last_sign_in_at),ACCESS[a.access]||a.access,date(a.until),a.paid]})}
+function since(n){var d=new Date();d.setDate(d.getDate()-n+1);return d.toLocaleDateString('sv-SE',{timeZone:'Europe/Kyiv'})}
+function sum(kind,days){var from=since(days);return data.site.filter(function(s){return s.kind===kind&&s.day>=from}).reduce(function(a,s){return a+s.n},0)}
+function draw(){
+  var s=data.stats,c=data.config,i=data.installs;
+  $('mode').textContent=c.paid_enabled?'Платні функції ввімкнені з '+date(c.launch_at)+'.':'Платне ще не ввімкнене: усім усе доступно. Пробний період '+c.trial_days+' днів, тестувальникам '+c.beta_months+' місяці.';
+  tiles('people',[['Акаунтів усього (з безіменними)',s.users_total],['З підтвердженою поштою',s.users_email],['Нових за 7 днів',s.new_7d],['Активних за добу',s.dau],['Активних за місяць',s.mau],['Тестувальників із '+c.beta_slots,data.testers],['Оцінка в APK ('+data.ratings.n+')',data.ratings.avg||'—']]);
+  down(null);
+  var by={};var from=since(30);data.site.forEach(function(x){if(x.day<from)return;var r=by[x.source]=by[x.source]||{visit:0,download:0,share:0};r[x.kind]+=x.n});
+  table('src',['Джерело','Відкриття сайту','Натискання «Завантажити»','«Поділитися»'],Object.keys(by).sort(function(a,b){return by[b].visit-by[a].visit}).map(function(k){return [k,by[k].visit,by[k].download,by[k].share]}));
+  table('reg',HEAD,rows());
+  table('rev',['Дата','Зірки','Відгук'],data.reviews.map(function(r){return [date(r.at),r.stars,r.note||'']}));
+}
+function down(github){var i=data.installs;tiles('down',[['Скачувань APK з GitHub (усього)',github==null?'…':github],['Відкриттів сайту за 7 днів',sum('visit',7)],['«Завантажити» на сайті за 7 днів',sum('download',7)],['«Завантажити» за 30 днів',sum('download',30)],['Нових установок за 7 днів',i.d7],['Установок усього (APK / Play)',i.total+' ('+i.apk+' / '+i.play+')'],['«Поділитися» за 30 днів',sum('share',30)]])}
+function github(){var total=0;function page(p){return fetch('https://api.github.com/repos/aeroforce-wq/nav-releases/releases?per_page=100&page='+p).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(l){
+  l.forEach(function(r){(r.assets||[]).forEach(function(a){if(/\.apk$/.test(a.name))total+=a.download_count})});return l.length===100&&p<20?page(p+1):total})}
+  return page(1).then(down).catch(function(){down('н/д')})}
+function load(){return api('POST','/rest/v1/rpc/owner_dashboard',{}).then(function(d){data=d;show('dash');draw();return github()}).catch(fail)}
+$('find').oninput=function(){table('reg',HEAD,rows())};
+$('reload').onclick=load;
+$('out').onclick=function(){api('POST','/auth/v1/logout?scope=local',{}).catch(function(){});logout()};
+$('csv').onclick=function(){var cell=function(v){v=String(v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  var text=[HEAD].concat(rows()).map(function(r){return r.map(cell).join(';')}).join('\r\n');
+  var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent('\ufeff'+text);a.download='raven-reestr.csv';a.click()};
+$('grant').onclick=function(){var e=$('g-email').value.trim(),n=+$('g-days').value;if(!e||!n||!confirm('Подарувати '+n+' днів для '+e+'?'))return;
+  api('POST','/rest/v1/rpc/owner_grant',{account_email:e,days:n,note:$('g-note').value}).then(function(t){say('Готово: доступ до '+date(t));return load()}).catch(fail)};
+if(tok)route();
+})();
+</script>
+</body></html>
